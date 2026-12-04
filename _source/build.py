@@ -106,8 +106,9 @@ def org_schema():
                      "addressRegion": BIZ["region"], "postalCode": BIZ["zip"], "addressCountry": "US"},
         "geo": {"@type": "GeoCoordinates", "latitude": BIZ["lat"], "longitude": BIZ["lng"]},
         "hasMap": BIZ["maps"],
-        "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "17:00"}],
+        "openingHoursSpecification": [
+            {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "07:30", "closes": "17:30"},
+            {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "12:00"}],
         "areaServed": [{"@type": "City", "name": f"{a}, AL"} for a in AREAS],
         "foundingDate": "2013-07-17",
         "founder": {"@type": "Person", "name": "Donald McGehee", "jobTitle": "Master Electrician"},
@@ -199,7 +200,7 @@ def layout(p, slug, title, desc, body, schema_extra=(), trail=None, og_image="mo
 <footer class="site-footer"><div class="wrap foot">
 <div><p class="brand brand-foot">{BOLT}<span><strong>McGehee Electric LLC</strong></span></p>
 <address>{BIZ['street']}<br>{BIZ['city']}, {BIZ['region']} {BIZ['zip']}<br><a href="tel:{BIZ['tel']}">{BIZ['phone']}</a><br><a href="mailto:{BIZ['email']}">{BIZ['email']}</a></address>
-<p>Mon&ndash;Fri 8:00 AM &ndash; 5:00 PM</p>
+<p>Mon&ndash;Fri 7:30 AM &ndash; 5:30 PM<br>Sat 9:00 AM &ndash; 12:00 PM<br>Sun closed</p>
 <p><a href="{BIZ['maps']}" rel="noopener" target="_blank">Find us on Google Maps</a></p></div>
 <div><h2>Services</h2><ul>{svc_links}</ul></div>
 <div><h2>Service Areas</h2><ul>{loc_links}</ul></div>
@@ -669,7 +670,7 @@ def contact(p):
 <li><strong>Phone:</strong> <a href="tel:{BIZ['tel']}">{BIZ['phone']}</a></li>
 <li><strong>Email:</strong> <a href="mailto:{BIZ['email']}">{BIZ['email']}</a></li>
 <li><strong>Address:</strong> {BIZ['street']}, {BIZ['city']}, {BIZ['region']} {BIZ['zip']}</li>
-<li><strong>Hours:</strong> Monday&ndash;Friday, 8:00 AM &ndash; 5:00 PM</li>
+<li><strong>Hours:</strong> Monday&ndash;Friday 7:30 AM &ndash; 5:30 PM, Saturday 9:00 AM &ndash; 12:00 PM, Sunday closed</li>
 </ul>
 <p><a class="btn btn-accent" href="{BIZ['maps']}" target="_blank" rel="noopener">Get Directions</a></p>
 </div>
