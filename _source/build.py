@@ -15,10 +15,36 @@ BIZ = {
     "email": "mcgeheeelectric@aol.com",
     "street": "2916 Brevard Ave", "city": "Montgomery", "region": "AL", "zip": "36109",
     "lat": 32.3899797, "lng": -86.265125,
-    "maps": "https://www.google.com/maps?cid=217693757270368775",
+    "maps": "https://www.google.com/maps?cid=16624572065683134472",
     "reviews": "https://search.google.com/local/reviews?placeid=&cid=217693757270368775",
 }
-MAPS_REVIEWS = "https://www.google.com/maps/place/McGehee+Electric,+LLC./@32.3899797,-86.265125,17z/data=!4m8!3m7!1s0x888e817e91f6590d:0x30567519feba207!8m2!3d32.3899797!4d-86.265125!9m1!1b1"
+MAPS_REVIEWS = "https://www.google.com/maps?cid=16624572065683134472"
+RATING, RATING_COUNT = "4.7", 24   # Google Business Profile, checked 2026-12-04
+
+# Verbatim Google reviews (reviewer name as shown on Google). Do not edit wording.
+REVIEWS = [
+    ("Lori Arnold", 5, "Highly recommend McGehee Electric LLC! Donald, John, and Jake are professional, efficient, and deeply knowledgeable. They go beyond the call of duty! They address every detail, large and small. It’s a huge relief finding a local, licensed Master Electrician who delivers transparent pricing and 100% code-compliant work. They truly live up to their reputation as a top-rated contractor in Montgomery. I have used them several times in my life. I have recommended them to friends and they never disappoint!\nExceptional customer service from start to finish!"),
+    ("Keena Cauthen", 5, "Quick, responsive, efficient and thorough. While my windows were being replaced, a screw went through a wire. Discovered on Sat, called,  and he came very quickly, identified the specific issue, and got it fixed and back to code.  While it was an emergency weekend call, it was not expensive, and was fixed very quickly.  100% will be using again (hopefully not for an emergency!) 😀"),
+    ("Gabriel J. Lopez", 5, "Absolute professional and honest guys. Could not recommend them enough for all your electrical needs. They work neat and with attention to detail."),
+    ("Daniel Gillenwater", 5, "McGehee Electric has done an amazing job for us on multiple occasions. Most recently they helped with the installation of a security system. They did a great job and always responded quickly."),
+    ("Stacey Boothe", 5, "These guys are awesome.  Called early morning on a Monday for an A/C plug.  Were at my house within an hour and had my plug going within 10 minutes.  J and A were clean cut, friendly, swift.  Best money I’ve ever spent for such quick service.  Appreciate you guys!!"),
+    ("Roscoe Howell", 5, "Just had our kitchen florescent lighting converted to LED.  Mr. McGehee did an outstanding job at a reasonable rate.  I would most certainly use him again and would recommend him most highly."),
+    ("Kenneth Stringfellow", 5, "John did the labor by himself and a very professional job and his company furnished the materials all to help a 80 year old disabled green beret veteran so he can be took care of God Bless yall and we thank yall with all our hearts."),
+    ("JR Palmer", 5, "McGehee Electric ran all the cat 6 wiring at our church for the new camera system. They also set up our outdoor lights to come on dusk to dawn."),
+    ("ron brown", 5, "I’ve used McGehee electric on a number of occasions for my own personally use as well as working with as a contractor. They’re very knowledgeable, hard-working, and very fair. Always done a good job. John is a super tech and would highly recommend."),
+    ("Jamise Osserman", 4, "McGehee Electric has been doing my electrical work for the last five years.  I have three rentals and they have all needed a bit of work. I had been trying to find an electrician that I felt comfortable with for  awhile.\n\nIn all of my interactions with Mr McGehee he has been polite, courteous and professional.\nHe has also patiently explained different aspects of the jobs that needed to be done.\n\nHis associates are also very well trained\nand courteous. I have felt comfortable allowing them to  work on my properties when I couldn't be there.\n\nThe only problem I have had so far was one time I made the mistake of not leaving a key with anyone else except Mr McGehee and the person who was suppose to do cosmetic work quit because she could not get Mr McGehee to return her phone calls nor leave the key for her.  Apart from that everything has been excellent."),
+    ("Tyler Brannon", 5, "Very knowledgeable Electrician. He has been in the industry for a long time. Also one of the nicest human beings I have ever met. Give him a call for all of your electrical needs!! You wont regret it."),
+    ("Dean Henderson", 5, "Does great work, 45+ years experience. Up to date on city, country and state electrical codes. Competitive prices and free estimates."),
+    ("Gas Flunky", 5, "I have used McGehee Electric for many years and they have always done the job right and in a timely manner I would recommend them to anyone who is in need of Electrical work thank you Mr.Mcgehee"),
+    ("William Christian", 5, "I really enjoyed working with Donald and John and appreciate them making it painless for us."),
+    ("Tammy Davis", 5, "Team arrived & performed  the service with professionalism & with no interruption to family activity."),
+    ("D. Lopez Rubio", 5, "They are fair and good 👍🏽 thank you"),
+    ("Amanda Wells", 5, "Awesome service, very efficient"),
+    ("Raquel Gómez", 5, "Thank you Mr. McGehee"),
+    ("George Dekle", 5, "Awesome"),
+    ("Thomas Smith", 1, "They are unorganized."),
+]
+FEATURED = REVIEWS[:6]
 
 AREAS = ["Montgomery", "Prattville", "Wetumpka", "Pike Road", "Millbrook", "Tallassee"]
 
@@ -28,6 +54,7 @@ NAV = [
     ("Panel Upgrades", "electrical-panel-upgrades-montgomery-al/"),
     ("Generators", "generator-installation-service-montgomery-al/"),
     ("About", "about-us/"),
+    ("Reviews", "reviews/"),
     ("Blog", "blog/"),
     ("Contact", "contact-us/"),
 ]
@@ -89,6 +116,7 @@ def org_schema():
         "memberOf": {"@type": "Organization", "name": "International Association of Electrical Inspectors"},
         "paymentAccepted": "Visa, Mastercard",
         "sameAs": [BIZ["maps"]],
+        "aggregateRating": {"@type": "AggregateRating", "ratingValue": RATING, "reviewCount": RATING_COUNT, "bestRating": "5", "worstRating": "1"},
     }
 
 def breadcrumb_schema(trail):
@@ -175,7 +203,7 @@ def layout(p, slug, title, desc, body, schema_extra=(), trail=None, og_image="mo
 <p><a href="{BIZ['maps']}" rel="noopener" target="_blank">Find us on Google Maps</a></p></div>
 <div><h2>Services</h2><ul>{svc_links}</ul></div>
 <div><h2>Service Areas</h2><ul>{loc_links}</ul></div>
-<div><h2>Company</h2><ul><li><a href="{p}about-us/">About Us</a></li><li><a href="{p}blog/">Blog</a></li><li><a href="{p}contact-us/">Contact Us</a></li></ul>
+<div><h2>Company</h2><ul><li><a href="{p}about-us/">About Us</a></li><li><a href="{p}reviews/">Reviews</a></li><li><a href="{p}blog/">Blog</a></li><li><a href="{p}contact-us/">Contact Us</a></li></ul>
 <p class="badges">{pic(p, "iaei-member", "International Association of Electrical Inspectors member")}{pic(p, "visa-mastercard", "We accept Visa and Mastercard")}</p></div>
 </div>
 <div class="wrap legal"><p>&copy; {date.today().year} McGehee Electric LLC. Alabama Master Electrician License #19547. All rights reserved.</p></div>
@@ -198,17 +226,21 @@ TRUST = '''<ul class="trust wrap">
 <li><strong>Master Electrician</strong><span>Alabama License #19547</span></li>
 <li><strong>25+ Years</strong><span>Experience in the River Region</span></li>
 <li><strong>Licensed &amp; Insured</strong><span>Permits pulled on every job that needs one</span></li>
-<li><strong>Family Trade Since 1945</strong><span>Three generations of McGehee electricians</span></li>
+<li><strong>4.7&#9733; on Google</strong><span>From 24 customer reviews</span></li>
 </ul>'''
 
-REVIEW = f'''<section class="review wrap" aria-labelledby="rev-h">
+def review_card(name, stars, text):
+    body = "".join(f"<p>{esc(par)}</p>" for par in text.split("\n") if par.strip())
+    return (f'<figure class="quote"><div class="stars" role="img" aria-label="{stars} out of 5 stars">{"&#9733;" * stars}{"&#9734;" * (5 - stars)}</div>'
+            f'<blockquote>{body}</blockquote><figcaption>&mdash; {esc(name)}, Google review</figcaption></figure>')
+
+def review_block(p):
+    cards = "".join(review_card(*r) for r in FEATURED)
+    return f'''<section class="review wrap" aria-labelledby="rev-h">
 <h2 id="rev-h">What Customers Say</h2>
-<figure class="quote">
-<div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-<blockquote><p>&ldquo;Donald and his crew have done work for me over the years. They&rsquo;re always prompt and fair. I&rsquo;ve always been a fan of small businesses, and this is one of the best I&rsquo;ve dealt with.&rdquo;</p></blockquote>
-<figcaption>&mdash; Scott Brown, Google review</figcaption>
-</figure>
-<p><a href="{MAPS_REVIEWS}" target="_blank" rel="noopener">Read our reviews on Google</a> &middot; <a href="{BIZ['maps']}" target="_blank" rel="noopener">Leave us a review</a></p>
+<p class="rating-sum"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>{RATING} out of 5</strong> from {RATING_COUNT} Google reviews</p>
+<div class="quotes">{cards}</div>
+<p><a class="more" href="{p}reviews/">Read all reviews</a> &middot; <a href="{MAPS_REVIEWS}" target="_blank" rel="noopener">See us on Google</a></p>
 </section>'''
 
 def svc_cards(p, exclude=None):
@@ -259,7 +291,7 @@ page("", "Montgomery, AL Electrician | McGehee Electric LLC",
 <h2>Aluminum Wiring &amp; Whole-Home Rewiring</h2>
 <p>Old, faulty wiring is dangerous and costs you more in repairs every year. Contact us for an inspection and quote to upgrade your wiring and make your home or office safe.</p></div>
 </section>
-{REVIEW}
+{review_block(p)}
 {areas_block(p)}''', prio="1.0")
 
 # ---------- ABOUT ----------
@@ -278,7 +310,7 @@ page("about-us/", "About McGehee Electric LLC | Montgomery Electricians Since 19
 <p><a class="more" href="{p}residential-electrical-services/">View our services</a></p>
 </div>
 <figure>{pic(p, "donald-mcgehee-master-electrician", "Donald McGehee, Master Electrician and owner of McGehee Electric LLC", "rounded")}<figcaption>Owner: Donald McGehee &ndash; Master Electrician</figcaption></figure>
-</section>{REVIEW}''',
+</section>{review_block(p)}''',
      schema=[{"@type": "AboutPage", "url": SITE + "about-us/", "mainEntity": {"@id": SITE + "#business"}}],
      trail=HOME + [("About Us", "about-us/")], og="donald-mcgehee-master-electrician", prio="0.7")
 
@@ -567,7 +599,7 @@ for town, slug, county, title, desc, body, prio in LOC_DATA:
     def mk(p, town=town, slug=slug, body=body):
         b = body.replace("{p}", p).replace("{phone}", f'<a href="tel:{BIZ["tel"]}">{BIZ["phone"]}</a>')
         return hero(p, f"Electrician in {town}, AL", f"Residential and commercial electrical service in {town} from a licensed master electrician.", small=True) + \
-            f'<section class="wrap prose narrow">{b}</section>' + (REVIEW if town == "Montgomery" else "") + \
+            f'<section class="wrap prose narrow">{b}</section>' + (review_block(p) if town == "Montgomery" else "") + \
             f'<section class="wrap"><h2>Our Services</h2>{svc_cards(p)}</section>' + areas_block(p, slug)
     page(slug, title, desc, mk,
          schema=[{"@type": "Service", "name": f"Electrician in {town}, AL", "serviceType": "Electrician",
@@ -613,6 +645,17 @@ for s, t, d, im, ex, content in POSTS:
                   "image": SITE + f"images/{im}.jpg", "author": {"@type": "Person", "name": "Donald McGehee"},
                   "publisher": {"@id": SITE + "#business"}, "mainEntityOfPage": SITE + s + "/"}],
          trail=HOME + [("Blog", "blog/"), (t, s + "/")], og=im, lastmod=d, prio="0.4")
+
+# ---------- REVIEWS ----------
+def reviews_page(p):
+    cards = "".join(review_card(*r) for r in REVIEWS)
+    return hero(p, "McGehee Electric Reviews", f"Rated {RATING} out of 5 by {RATING_COUNT} customers on Google.", small=True) + f'''
+<section class="wrap"><p class="rating-sum"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>{RATING} out of 5</strong> &middot; {RATING_COUNT} Google reviews. Every review below is copied word for word from our Google Business Profile.</p>
+<div class="quotes">{cards}</div>
+<p><a class="btn btn-accent" href="{MAPS_REVIEWS}" target="_blank" rel="noopener">See all reviews or leave one on Google</a></p></section>'''
+page("reviews/", "McGehee Electric Reviews | 4.7 Stars on Google | Montgomery, AL",
+     "Read what Montgomery customers say about McGehee Electric LLC: 4.7 out of 5 stars from 24 Google reviews for our licensed master electrician.",
+     reviews_page, trail=HOME + [("Reviews", "reviews/")], prio="0.7")
 
 # ---------- CONTACT ----------
 def contact(p):
