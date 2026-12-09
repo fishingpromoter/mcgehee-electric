@@ -207,7 +207,7 @@ def layout(p, slug, title, desc, body, schema_extra=(), trail=None, og_image="mo
 <div><h2>Company</h2><ul><li><a href="{p}about-us/">About Us</a></li><li><a href="{p}reviews/">Reviews</a></li><li><a href="{p}blog/">Blog</a></li><li><a href="{p}contact-us/">Contact Us</a></li></ul>
 <p class="badges">{pic(p, "iaei-member", "International Association of Electrical Inspectors member")}{pic(p, "visa-mastercard", "We accept Visa and Mastercard")}</p></div>
 </div>
-<div class="wrap legal"><p>&copy; {date.today().year} McGehee Electric LLC. Alabama Master Electrician License #19547. All rights reserved.</p></div>
+<div class="wrap legal"><p>&copy; {date.today().year} McGehee Electric LLC. Alabama Master Electrician License #19547. All rights reserved. Website by <a href="https://fishingpromoter.com">FishingPromoter</a>.</p></div>
 </footer>
 <a class="mobile-call" href="tel:{BIZ['tel']}">{PHONE_ICON}<span>Call Now</span></a>
 <script src="{p}js/site.js" defer></script>
